@@ -4,7 +4,6 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import { useSiteContext } from "@/components/providers/SmoothScrollProvider";
 import { MOTION_CONFIG } from "@/lib/motion-config";
-import { useHeroParallax } from "@/lib/use-gsap-animations";
 
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 const MOBILE_QUERY = "(max-width: 767px)";
@@ -25,8 +24,6 @@ export function HeroSection() {
   const { content, scrollTo, setIsIntroLocked, isPreloaderDone } =
     useSiteContext();
   const sectionRef = useRef<HTMLElement | null>(null);
-  const mediaRef = useRef<HTMLDivElement | null>(null);
-  const contentRef = useRef<HTMLDivElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
 
   // No video for reduced-motion visitors; the hero image stays.
@@ -102,7 +99,6 @@ export function HeroSection() {
   const textHidden = expectsVideo && !videoEnded;
   const textPanel = lightOnVideo && videoEnded;
 
-  useHeroParallax(sectionRef, mediaRef, contentRef);
 
   return (
     <section
@@ -112,7 +108,7 @@ export function HeroSection() {
         lightOnVideo ? "bg-ivory text-forest-deep" : "bg-forest-deep text-ivory"
       }`}
     >
-      <div ref={mediaRef} className="absolute inset-0 will-change-transform">
+      <div className="absolute inset-0">
         <Image
           src={content.hero.desktopImage}
           alt={content.hero.imageAlt}
@@ -160,7 +156,6 @@ export function HeroSection() {
       </div>
 
       <div
-        ref={contentRef}
         className="relative z-10 mx-auto flex max-w-[1440px] flex-col items-center px-6 pt-20 text-center md:px-12 lg:px-16"
       >
         <div
